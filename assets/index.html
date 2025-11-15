@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultralight Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Ultralight 跨平台应用演示</h1>
+            <p class="subtitle">轻量级 HTML UI 渲染引擎</p>
+        </header>
+
+        <main>
+            <section class="info-card">
+                <h2>欢迎使用 Ultralight</h2>
+                <p>这是一个使用 Ultralight 构建的跨平台桌面应用示例。</p>
+                <div class="features">
+                    <div class="feature">
+                        <span class="icon">💻</span>
+                        <h3>跨平台</h3>
+                        <p>支持 Windows、macOS 和 Linux</p>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">⚡</span>
+                        <h3>高性能</h3>
+                        <p>基于 GPU 加速的渲染引擎</p>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">🎨</span>
+                        <h3>现代化</h3>
+                        <p>支持 HTML5、CSS3 和 JavaScript</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>交互演示</h2>
+                <div class="button-group">
+                    <button id="btn-alert" class="btn btn-primary">显示警告</button>
+                    <button id="btn-change-color" class="btn btn-secondary">改变颜色</button>
+                    <button id="btn-counter" class="btn btn-success">点击计数: <span id="counter">0</span></button>
+                </div>
+
+                <div class="info-box">
+                    <h3>系统信息</h3>
+                    <p id="user-agent"></p>
+                    <p id="platform"></p>
+                    <p id="timestamp"></p>
+                </div>
+            </section>
+
+            <section class="code-section">
+                <h2>代码示例</h2>
+                <pre><code class="language-cpp">// Ultralight 应用示例
+#include &lt;AppCore/AppCore.h&gt;
+
+int main() {
+    auto app = App::Create();
+    auto window = Window::Create(
+        app->main_monitor(),
+        800, 600, false,
+        kWindowFlags_Titled
+    );
+    window->SetTitle("My App");
+
+    auto overlay = Overlay::Create(
+        window,
+        window->width(),
+        window->height(),
+        0, 0
+    );
+    overlay->view()->LoadURL("file:///assets/index.html");
+
+    app->Run();
+    return 0;
+}</code></pre>
+            </section>
+        </main>
+
+        <footer>
+            <p>使用 GitHub Actions 自动构建 | 支持多平台分发</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
